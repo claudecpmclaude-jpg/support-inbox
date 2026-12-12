@@ -141,6 +141,18 @@ open http://localhost:8080
 | `REPLAY_LIMIT`      | `500`                                         | missed events replayed before asking for a reload  |
 | `WEB_DIST`          | unset                                         | built web app to serve at `/`                      |
 
+## Deploy
+
+The server image (`Dockerfile`) serves both the API and the built web app. It needs
+PostgreSQL and creates its tables on start.
+
+1. Provision PostgreSQL 16 and set the variables from `.env.example`. Behind HTTPS set
+   `COOKIE_SECURE=true` and put your public URL in `ALLOWED_ORIGINS`.
+2. Run one or more server containers. With more than one, the load balancer must support
+   WebSockets; `deploy/` has the nginx configuration used by `docker-compose.yml`.
+3. Create the first agents with the seed command (`node apps/server/dist/seed.js`) or
+   insert them yourself.
+
 ## Tests
 
 ```bash
